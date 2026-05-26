@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount Calculator — Sale Price &amp; Savings | EveryCalc</title>
+<meta name="description" content="Free discount calculator. Enter an original price and percentage off to instantly see how much you save and the final sale price. Perfect for sales and coupons.">
+<meta name="keywords" content="discount calculator, sale price calculator, percent off calculator, how much you save, markdown calculator, coupon calculator">
+<meta property="og:title" content="Free Discount Calculator — EveryCalc">
+<meta property="og:description" content="Find your savings and final sale price from any percentage off, instantly.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#6366f1"/><path d="M9 17L17 9" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="9.5" cy="9.5" r="1.6" fill="#fff"/><circle cx="16.5" cy="16.5" r="1.6" fill="#fff"/></svg>
+    EveryCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Percentage</a>
+    <a href="tip-calculator.html">Tip</a>
+    <a href="discount-calculator.html" class="active">Discount</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>Discount Calculator</h1>
+  <p>See exactly how much you save and what you'll actually pay on any sale or coupon — instantly.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="price">Original Price</label>
+        <span class="unit left">$</span>
+        <input type="number" id="price" value="80" min="0" step="any" oninput="calculate()">
+      </div>
+      <div class="field">
+        <label for="pct">Discount Off</label>
+        <span class="unit">%</span>
+        <input type="number" id="pct" value="25" min="0" max="100" step="any" oninput="calculate()">
+      </div>
+    </div>
+    <button class="btn" onclick="calculate()">Calculate Discount</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label">Final Price</div>
+      <div class="amount" id="finalPrice">$0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="save">$0</div><div class="k">You Save</div></div>
+      <div class="stat"><div class="v" id="orig">$0</div><div class="k">Original Price</div></div>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="info">
+    <h2>How the discount calculator works</h2>
+    <p>Type in the original price and the percentage off. Your savings are calculated as <code>price &times; percent &divide; 100</code>, and the final price is simply <code>price &minus; savings</code>.</p>
+    <h2>Why it's handy</h2>
+    <p>Stores love advertising "% off," but the real question is what you'll actually pay. This tool answers that in a second so you can compare deals, check whether a coupon is worth it, and stick to your budget while shopping.</p>
+    <h2>Tip for stacked sales</h2>
+    <p>If a second discount applies to an already-reduced price, run the calculator twice — enter the final price from the first round as the new original price for the second discount.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>EveryCalc</h4>
+      <a href="index.html">Free everyday calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">Percentage</a>
+      <a href="tip-calculator.html">Tip</a>
+      <a href="discount-calculator.html">Discount</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are provided for general informational purposes only.<br>
+    &copy; <span id="yr"></span> EveryCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const money = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+const errBox = document.getElementById('err');
+
+function calculate(){
+  const price = parseFloat(document.getElementById('price').value);
+  let pct = parseFloat(document.getElementById('pct').value);
+
+  errBox.classList.remove('show'); errBox.innerHTML='';
+
+  if(isNaN(price) || isNaN(pct)){
+    document.getElementById('results').classList.remove('show');
+    return;
+  }
+  if(pct < 0 || pct > 100){
+    errBox.innerHTML = '<b>Enter a discount between 0% and 100%.</b>';
+    errBox.classList.add('show');
+    pct = Math.min(Math.max(pct,0),100);
+  }
+
+  const savings = price * pct / 100;
+  const finalPrice = price - savings;
+
+  document.getElementById('finalPrice').textContent = money(finalPrice);
+  document.getElementById('save').textContent = money(savings);
+  document.getElementById('orig').textContent = money(price);
+  document.getElementById('results').classList.add('show');
+}
+calculate();
+</script>
+</body>
+</html>

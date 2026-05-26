@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator — Free &amp; Instant Percent Tool | EveryCalc</title>
+<meta name="description" content="Free percentage calculator. Work out what is X% of Y, what percent one number is of another, and percent change between two numbers — instantly and accurately.">
+<meta name="keywords" content="percentage calculator, percent calculator, what is x percent of y, percent change calculator, percentage increase calculator, percentage decrease">
+<meta property="og:title" content="Free Percentage Calculator — EveryCalc">
+<meta property="og:description" content="Calculate percentages, percent of a number, and percent change in seconds.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#6366f1"/><path d="M9 17L17 9" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="9.5" cy="9.5" r="1.6" fill="#fff"/><circle cx="16.5" cy="16.5" r="1.6" fill="#fff"/></svg>
+    EveryCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Percentage</a>
+    <a href="tip-calculator.html">Tip</a>
+    <a href="discount-calculator.html">Discount</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>Percentage Calculator</h1>
+  <p>Three calculators in one — find a percent of a number, what percent one value is of another, or the percent change between two numbers.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="modebar">
+      <button id="tab-of" class="active" onclick="setMode('of')">% of a number</button>
+      <button id="tab-is" onclick="setMode('is')">X is what % of Y</button>
+      <button id="tab-change" onclick="setMode('change')">Percent change</button>
+    </div>
+
+    <!-- Mode A: What is X% of Y -->
+    <div class="mode active" id="mode-of">
+      <div class="grid">
+        <div class="field">
+          <label for="ofX">Percent (X)</label>
+          <span class="unit">%</span>
+          <input type="number" id="ofX" value="15" step="any" oninput="calcOf()">
+        </div>
+        <div class="field">
+          <label for="ofY">Of value (Y)</label>
+          <input type="number" id="ofY" value="200" step="any" oninput="calcOf()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode B: X is what percent of Y -->
+    <div class="mode" id="mode-is">
+      <div class="grid">
+        <div class="field">
+          <label for="isX">Value (X)</label>
+          <input type="number" id="isX" value="50" step="any" oninput="calcIs()">
+        </div>
+        <div class="field">
+          <label for="isY">Of total (Y)</label>
+          <input type="number" id="isY" value="200" step="any" oninput="calcIs()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode C: Percent change from X to Y -->
+    <div class="mode" id="mode-change">
+      <div class="grid">
+        <div class="field">
+          <label for="chX">From (original, X)</label>
+          <input type="number" id="chX" value="120" step="any" oninput="calcChange()">
+        </div>
+        <div class="field">
+          <label for="chY">To (new, Y)</label>
+          <input type="number" id="chY" value="150" step="any" oninput="calcChange()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label" id="resLabel">Result</div>
+      <div class="amount" id="resAmount">0</div>
+    </div>
+    <div class="stats" id="resStats">
+      <div class="stat"><div class="v" id="statA">—</div><div class="k" id="statAk">—</div></div>
+      <div class="stat"><div class="v" id="statB">—</div><div class="k" id="statBk">—</div></div>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="info">
+    <h2>How the percentage calculator works</h2>
+    <p>This free tool combines the three most common percentage questions into one page. Pick a mode at the top, type your numbers, and the answer updates instantly — no button to press.</p>
+    <h2>The three formulas</h2>
+    <ul>
+      <li><b>What is X% of Y</b> — multiplies: <code>X &divide; 100 &times; Y</code>. Great for working out tax, commission, or a portion of a total.</li>
+      <li><b>X is what percent of Y</b> — divides: <code>X &divide; Y &times; 100</code>. Use it for test scores, completion rates, or "what share is this?"</li>
+      <li><b>Percent change from X to Y</b> — <code>(Y &minus; X) &divide; X &times; 100</code>. Shows the increase or decrease between an old and new value, such as a price rise or salary bump.</li>
+    </ul>
+    <h2>Accurate and safe</h2>
+    <p>The calculator guards against dividing by zero, so blank or zero totals show a friendly note instead of a broken result. Everything runs in your browser — your numbers never leave your device.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>EveryCalc</h4>
+      <a href="index.html">Free everyday calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">Percentage</a>
+      <a href="tip-calculator.html">Tip</a>
+      <a href="discount-calculator.html">Discount</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are provided for general informational purposes only.<br>
+    &copy; <span id="yr"></span> EveryCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const results = document.getElementById('results');
+const errBox = document.getElementById('err');
+function num(id){ return parseFloat(document.getElementById(id).value); }
+function fmt(n){
+  return (Math.round(n*10000)/10000).toLocaleString('en-US',{maximumFractionDigits:4});
+}
+function showErr(msg){ errBox.innerHTML = msg; errBox.classList.add('show'); }
+function clearErr(){ errBox.classList.remove('show'); errBox.innerHTML=''; }
+
+let mode = 'of';
+function setMode(m){
+  mode = m;
+  ['of','is','change'].forEach(k=>{
+    document.getElementById('mode-'+k).classList.toggle('active', k===m);
+    document.getElementById('tab-'+k).classList.toggle('active', k===m);
+  });
+  recalc();
+}
+
+function calcOf(){
+  clearErr();
+  const x = num('ofX'), y = num('ofY');
+  if(isNaN(x)||isNaN(y)){ results.classList.remove('show'); return; }
+  const r = x/100*y;
+  document.getElementById('resLabel').textContent = x+'% of '+fmt(y);
+  document.getElementById('resAmount').textContent = fmt(r);
+  document.getElementById('statAk').textContent = 'Percent';
+  document.getElementById('statA').textContent = fmt(x)+'%';
+  document.getElementById('statBk').textContent = 'Base value';
+  document.getElementById('statB').textContent = fmt(y);
+  results.classList.add('show');
+}
+
+function calcIs(){
+  clearErr();
+  const x = num('isX'), y = num('isY');
+  if(isNaN(x)||isNaN(y)){ results.classList.remove('show'); return; }
+  document.getElementById('resLabel').textContent = fmt(x)+' is what % of '+fmt(y);
+  document.getElementById('statAk').textContent = 'Value (X)';
+  document.getElementById('statA').textContent = fmt(x);
+  document.getElementById('statBk').textContent = 'Total (Y)';
+  document.getElementById('statB').textContent = fmt(y);
+  results.classList.add('show');
+  if(y===0){
+    document.getElementById('resAmount').textContent = '—';
+    showErr('<b>Can’t divide by zero.</b> The total (Y) must be a number other than 0.');
+    return;
+  }
+  document.getElementById('resAmount').textContent = fmt(x/y*100)+'%';
+}
+
+function calcChange(){
+  clearErr();
+  const x = num('chX'), y = num('chY');
+  if(isNaN(x)||isNaN(y)){ results.classList.remove('show'); return; }
+  document.getElementById('resLabel').textContent = 'Change from '+fmt(x)+' to '+fmt(y);
+  document.getElementById('statAk').textContent = 'Original (X)';
+  document.getElementById('statA').textContent = fmt(x);
+  document.getElementById('statBk').textContent = 'New (Y)';
+  document.getElementById('statB').textContent = fmt(y);
+  results.classList.add('show');
+  if(x===0){
+    document.getElementById('resAmount').textContent = '—';
+    showErr('<b>Can’t divide by zero.</b> The original value (X) must be a number other than 0 to measure percent change.');
+    return;
+  }
+  const change = (y-x)/x*100;
+  const sign = change>0?'+':'';
+  document.getElementById('resAmount').textContent = sign+fmt(change)+'%';
+}
+
+function recalc(){
+  if(mode==='of') calcOf();
+  else if(mode==='is') calcIs();
+  else calcChange();
+}
+recalc();
+</script>
+</body>
+</html>
