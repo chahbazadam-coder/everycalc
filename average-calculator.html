@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Average (Mean) Calculator — Mean, Median, Sum | EveryCalc</title>
+<meta name="description" content="Free average calculator. Paste or type any list of numbers to instantly find the mean, median, sum, count, minimum, and maximum. Fast and accurate.">
+<meta name="keywords" content="average calculator, mean calculator, median calculator, sum calculator, find the average, average of numbers">
+<meta property="og:title" content="Free Average (Mean) Calculator — EveryCalc">
+<meta property="og:description" content="Find the mean, median, sum, and count of any list of numbers instantly.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#6366f1"/><path d="M9 17L17 9" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="9.5" cy="9.5" r="1.6" fill="#fff"/><circle cx="16.5" cy="16.5" r="1.6" fill="#fff"/></svg>
+    EveryCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Percentage</a>
+    <a href="tip-calculator.html">Tip</a>
+    <a href="discount-calculator.html">Discount</a>
+    <a href="calculators.html">All Calculators</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>Average (Mean) Calculator</h1>
+  <p>Paste or type any list of numbers to instantly find the mean, median, sum, and more.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="field">
+      <label for="nums">Your numbers (separate with commas, spaces, or new lines)</label>
+      <textarea id="nums" rows="5"
+        style="width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1.05rem;font-weight:600;color:var(--ink);font-family:inherit;background:#fff;resize:vertical"
+        oninput="calculate()">10, 25, 30, 15, 20</textarea>
+    </div>
+    <button class="btn" onclick="calculate()">Calculate Average</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label">Mean (Average)</div>
+      <div class="amount" id="mean">0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="sum">0</div><div class="k">Sum</div></div>
+      <div class="stat"><div class="v" id="count">0</div><div class="k">Count</div></div>
+      <div class="stat"><div class="v" id="median">0</div><div class="k">Median</div></div>
+      <div class="stat"><div class="v" id="range">0</div><div class="k">Min – Max</div></div>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="info">
+    <h2>How the average calculator works</h2>
+    <p>Type or paste your numbers separated by commas, spaces, or new lines. We read every valid number, then compute the <b>mean</b> as <code>sum &divide; count</code> — the everyday "average."</p>
+    <h2>Mean vs. median</h2>
+    <p>The <b>median</b> is the middle value when your numbers are sorted (or the average of the two middle values if there's an even count). It's useful when a few very large or very small numbers would skew the mean, such as with incomes or house prices.</p>
+    <h2>What you get</h2>
+    <ul>
+      <li><b>Sum</b> — every number added together.</li>
+      <li><b>Count</b> — how many valid numbers you entered.</li>
+      <li><b>Median</b>, <b>minimum</b>, and <b>maximum</b> — the middle, smallest, and largest values.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>EveryCalc</h4>
+      <a href="index.html">Free everyday calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">Percentage</a>
+      <a href="tip-calculator.html">Tip</a>
+      <a href="discount-calculator.html">Discount</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are provided for general informational purposes only.<br>
+    &copy; <span id="yr"></span> EveryCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const errBox = document.getElementById('err');
+const results = document.getElementById('results');
+function fmt(n){
+  return (Math.round(n*10000)/10000).toLocaleString('en-US',{maximumFractionDigits:4});
+}
+
+function calculate(){
+  errBox.classList.remove('show'); errBox.innerHTML='';
+  const raw = document.getElementById('nums').value;
+  // Split on commas, whitespace, and new lines; keep valid numbers only.
+  const tokens = raw.split(/[\s,]+/).filter(t => t.length > 0);
+  const vals = [];
+  for(const t of tokens){
+    const n = parseFloat(t);
+    if(!isNaN(n) && isFinite(n)) vals.push(n);
+  }
+
+  if(vals.length === 0){
+    results.classList.remove('show');
+    errBox.innerHTML = '<b>Enter some numbers to get started.</b> Separate them with commas, spaces, or new lines.';
+    errBox.classList.add('show');
+    return;
+  }
+
+  const count = vals.length;
+  const sum = vals.reduce((a,b) => a + b, 0);
+  const mean = sum / count;
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+
+  const sorted = [...vals].sort((a,b) => a - b);
+  const mid = Math.floor(count / 2);
+  const median = count % 2 === 0 ? (sorted[mid-1] + sorted[mid]) / 2 : sorted[mid];
+
+  document.getElementById('mean').textContent = fmt(mean);
+  document.getElementById('sum').textContent = fmt(sum);
+  document.getElementById('count').textContent = count.toLocaleString('en-US');
+  document.getElementById('median').textContent = fmt(median);
+  document.getElementById('range').textContent = fmt(min) + ' – ' + fmt(max);
+  results.classList.add('show');
+}
+calculate();
+</script>
+</body>
+</html>

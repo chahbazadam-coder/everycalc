@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Tax Calculator — Add Tax to Any Price | EveryCalc</title>
+<meta name="description" content="Free sales tax calculator. Enter an amount and tax rate to instantly see the sales tax and the total price with tax added. Fast, accurate, and easy to use.">
+<meta name="keywords" content="sales tax calculator, tax calculator, add sales tax, total with tax calculator, vat calculator, how much tax">
+<meta property="og:title" content="Free Sales Tax Calculator — EveryCalc">
+<meta property="og:description" content="Add sales tax to any price and see the tax amount and total instantly.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+
+<!-- =============================================================== -->
+<!-- MONEY: paste your ONE Google AdSense Auto Ads script below after -->
+<!-- signing up free at adsense.google.com. It auto-places ads — no   -->
+<!-- placeholder boxes needed, keeps the site clean & professional.   -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+<!-- =============================================================== -->
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="logo" href="index.html">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#6366f1"/><path d="M9 17L17 9" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="9.5" cy="9.5" r="1.6" fill="#fff"/><circle cx="16.5" cy="16.5" r="1.6" fill="#fff"/></svg>
+    EveryCalc
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Percentage</a>
+    <a href="tip-calculator.html">Tip</a>
+    <a href="discount-calculator.html">Discount</a>
+    <a href="calculators.html">All Calculators</a>
+    <a href="about.html">About</a>
+  </div>
+</div></nav>
+
+<section class="hero">
+  <h1>Sales Tax Calculator</h1>
+  <p>Add sales tax to any price and see the tax amount and final total — instantly.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="amount">Amount</label>
+        <span class="unit left">$</span>
+        <input type="number" id="amount" value="100" min="0" step="any" oninput="calculate()">
+      </div>
+      <div class="field">
+        <label for="rate">Tax Rate</label>
+        <span class="unit">%</span>
+        <input type="number" id="rate" value="7" min="0" step="any" oninput="calculate()">
+      </div>
+    </div>
+    <button class="btn" onclick="calculate()">Calculate Sales Tax</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="headline">
+      <div class="label">Total With Tax</div>
+      <div class="amount" id="total">$0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="tax">$0</div><div class="k">Sales Tax</div></div>
+      <div class="stat"><div class="v" id="pre">$0</div><div class="k">Pre-tax Amount</div></div>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="info">
+    <h2>How the sales tax calculator works</h2>
+    <p>Enter the pre-tax amount and your local sales tax rate. The tax is calculated as <code>amount &times; rate &divide; 100</code>, and the total you'll pay is <code>amount + tax</code>.</p>
+    <h2>Why it's handy</h2>
+    <p>Sticker prices rarely include tax in the U.S., so the amount at the register is always a little higher than the shelf. This tool shows the real out-the-door price in a second, making it easy to budget, compare, and avoid surprises at checkout.</p>
+    <h2>Finding your tax rate</h2>
+    <p>Sales tax rates vary by state, county, and city, and typically range from about 0% to 10%. Use the combined rate for your location, which you can usually find on a recent receipt or your state's revenue website.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4>EveryCalc</h4>
+      <a href="index.html">Free everyday calculators</a>
+    </div>
+    <div class="foot-col">
+      <h4>Calculators</h4>
+      <a href="index.html">Percentage</a>
+      <a href="tip-calculator.html">Tip</a>
+      <a href="discount-calculator.html">Discount</a>
+    </div>
+    <div class="foot-col">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    Results are provided for general informational purposes only.<br>
+    &copy; <span id="yr"></span> EveryCalc. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const money = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+const errBox = document.getElementById('err');
+
+function calculate(){
+  const amount = parseFloat(document.getElementById('amount').value);
+  let rate = parseFloat(document.getElementById('rate').value);
+
+  errBox.classList.remove('show'); errBox.innerHTML='';
+
+  if(isNaN(amount) || isNaN(rate)){
+    document.getElementById('results').classList.remove('show');
+    return;
+  }
+  if(rate < 0){
+    errBox.innerHTML = '<b>Tax rate can’t be negative.</b> Using 0% instead.';
+    errBox.classList.add('show');
+    rate = 0;
+  }
+
+  const tax = amount * rate / 100;
+  const total = amount + tax;
+
+  document.getElementById('total').textContent = money(total);
+  document.getElementById('tax').textContent = money(tax);
+  document.getElementById('pre').textContent = money(amount);
+  document.getElementById('results').classList.add('show');
+}
+calculate();
+</script>
+</body>
+</html>
